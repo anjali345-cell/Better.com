@@ -6,37 +6,22 @@ import {
   HoverCardContent,
   HoverCardTrigger,
 } from "@/components/ui/hover-card";
+import {
+  NavigationMenu,
+  NavigationMenuContent,
+  NavigationMenuIndicator,
+  NavigationMenuItem,
+  NavigationMenuLink,
+  NavigationMenuList,
+  NavigationMenuTrigger,
+  NavigationMenuViewport,
+} from "@/components/ui/navigation-menu"
+
 
 export default function Navbar() {
+
   const [isOpen, setIsOpen] = useState(false);
 
-  const menuItems = [
-    {
-      label: "Buy",
-      href: "/buy",
-      desc: "Start your home buying journey with us",
-    },
-    {
-      label: "Refinance",
-      href: "/refinance",
-      desc: "Lower your monthly mortgage payments",
-    },
-    {
-      label: "HELOC",
-      href: "/heloc",
-      desc: "Access your home equity easily",
-    },
-    {
-      label: "Rates",
-      href: "/rates",
-      desc: "Check the latest mortgage rates",
-    },
-    {
-      label: "Better+",
-      href: "/better+",
-      desc: "Explore exclusive benefits with Better+",
-    },
-  ];
 
   return (
     <nav className="w-full bg-white font-family-BetterSans m-3">
@@ -52,27 +37,17 @@ export default function Navbar() {
           </a>
 
           {/* Desktop Menu */}
-          <div className="hidden md:flex items-start space-x-8">
-            {menuItems.map((item) => (
-              <HoverCard key={item.label}>
-                <HoverCardTrigger asChild>
-                  <a
-                    href={item.href}
-                    className="text-gray-700 hover:text-green-600 font-medium transition"
-                  >
-                    {item.label}
-                  </a>
-                </HoverCardTrigger>
-                <HoverCardContent
-                  side="bottom"
-                  align="center"
-                  className="bg-black text-white text-sm rounded-md px-3 py-2 shadow-md w-48"
-                >
-                  {item.desc}
-                </HoverCardContent>
-              </HoverCard>
-            ))}
-          </div>
+          <NavigationMenu>
+            <NavigationMenuList>
+              <NavigationMenuItem>
+                <NavigationMenuTrigger>Item One</NavigationMenuTrigger>
+                <NavigationMenuContent>
+                  <NavigationMenuLink>Link</NavigationMenuLink>
+                </NavigationMenuContent>
+              </NavigationMenuItem>
+            </NavigationMenuList>
+          </NavigationMenu>
+
 
           {/* Right Section */}
           <div className="hidden md:flex items-center space-x-6">

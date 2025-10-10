@@ -1,16 +1,18 @@
+// HomePage.jsx
+import Navbar from './Navbar';
+import Hero from './Hero';
+import BetterStoriesSection from './BetterStoriesSection';
+import BetterFAQSection from './BetterFAQSection';
+import Footer from '../about-us/Footer';
 
-import React from 'react'
-import Navbar from './Navbar'
+const HomePage = () => (
+  <div className="min-h-screen bg-[#02654F]">
+    <Navbar />
+    <Hero />
+    <BetterStoriesSection />
+    <BetterFAQSection />
+    <Footer />
+  </div>
+);
 
-const page = () => {
-  return (
-    <div>
-        <Navbar />
-        <h1 className='text-3xl font-bold underline'>
-            Hello, Next.js!
-        </h1>
-    </div>
-  )
-}
-
-export default page
+export default HomePage;
