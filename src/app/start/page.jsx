@@ -7,8 +7,8 @@ export default function StartPage() {
   return (
     <main className="min-h-screen w-full flex flex-col items-center px-4 py-6 bg-gray-50">
       {/* Header */}
-      <header className="w-full mb-8 sticky">
-        <div className="max-w-6xl mx-auto flex items-center justify-between">
+      <header className="w-full h-10 z-50 top-0 bg-white mb-8 sticky">
+        <div className="max-w-6xl mx-auto flex items-center justify-between sticky top-0 py-9 bg-white">
           {/* Logo */}
           <a href="/" className="flex items-center">
             <img
@@ -24,27 +24,28 @@ export default function StartPage() {
             <Phone className="h-5 w-5" />
           </div>
         </div>
+        {/* Separator with Betsy Icon */}
+        <div className="relative w-full flex items-center justify-center">
+          <hr className="flex-grow border-gray-300" />
+          <span
+            style={{
+              position: "absolute",
+              top: -24,
+              background: "#f9fafb",
+              padding: "0.5rem",
+              borderRadius: "9999px"
+            }}
+          >
+            <img
+              src="https://media.better.com/components/preapproval/industry-parity-v2/betsy.svg"
+              alt="Logo"
+              className="h-12 w-12"
+            />
+          </span>
+        </div>
+
       </header>
 
-      {/* Separator with Betsy Icon */}
-      <div className="relative w-full flex items-center justify-center">
-        <hr className="flex-grow border-gray-300" />
-        <span
-          style={{
-            position: "absolute",
-            top: -24,
-            background: "#f9fafb",
-            padding: "0.5rem",
-            borderRadius: "9999px"
-          }}
-        >
-          <img
-            src="https://media.better.com/components/preapproval/industry-parity-v2/betsy.svg"
-            alt="Logo"
-            className="h-12 w-12"
-          />
-        </span>
-      </div>
 
       {/* Content */}
       <div className="mt-16 text-center my-4 w-full max-w-lg">
