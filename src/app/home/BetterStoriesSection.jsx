@@ -10,23 +10,20 @@ const videos = [
   {
     id: 1,
     thumbnail: <Image src={image3} alt="Video 1" layout="responsive" />,
-    quote:
-      "“I know that 100% I'm coming back to Better because I've always had such a great experience.”",
-    name: "paul — Better Mortgage customer",
+    videoUrl: "https://www.youtube.com/embed/pKy7cNtaJ0c?start=5",
   },
   {
     id: 2,
-    thumbnail: "/video2.webp",
-    quote:
-      "“Better made the process so simple and stress-free. I couldn’t believe how fast everything went.”",
-    name: "David — Better Mortgage customer",
+    thumbnail: "https://media.better.com/better-com/homepage/social-proof/still-quote-Amanda.webp",
+    name: "Amanda — Better Mortgage customer",
+    videoUrl: "https://www.youtube.com/shorts/tF60HQo3vhU",
   },
   {
     id: 3,
-    thumbnail: "/video3.webp",
-    quote:
-      "“It felt transparent and honest from start to finish. I finally felt in control of my mortgage.”",
-    name: "Alicia — Better Mortgage customer",
+    thumbnail: "https://media.better.com/better-com/homepage/social-proof/still-quote-Tiara.webp",
+    
+    name: "Tiara — Better Mortgage customer",
+    videoUrl: "hhttps://www.youtube.com/shorts/Mhkf_1o4v7s",
   },
 ];
 
@@ -37,11 +34,11 @@ const BetterStoriesSection = () => {
     <section className="flex flex-col h-screen w-full md:flex-row items-center justify-between px-6 md:px-20 py-20 bg-[#FFFDF9]">
       {/* Left Side - Video/Testimonial */}
       <div className="relative w-full md:w-1/2 flex flex-col items-center">
-        <div className="relative w-[280px] sm:w-[320px] md:w-[360px] rounded-2xl overflow-hidden shadow-xl transition-all duration-500">
+        <div className="relative h-[280px] sm:h-[320px] md:h-[360px] aspect-[9/16] rounded-2xl overflow-hidden shadow-xl transition-all duration-500">
           <iframe
             src="https://www.youtube.com/embed/pKy7cNtaJ0c?start=5"
             title="Customer testimonial"
-            className="w-full h-auto aspect-video rounded-lg"
+            className="w-full h-full aspect-cover rounded-lg"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
             allowFullScreen
           />
@@ -62,7 +59,7 @@ const BetterStoriesSection = () => {
 
           {/* Caption */}
           <div className="absolute bottom-4 left-4 right-4 text-white text-sm md:text-base drop-shadow-lg">
-            <p className="italic mb-1">{activeVideo.quote}</p>
+          
             <p className="text-xs md:text-sm opacity-90">{activeVideo.name}</p>
           </div>
         </div>
@@ -74,8 +71,8 @@ const BetterStoriesSection = () => {
               key={video.id}
               onClick={() => setActiveVideo(video)}
               className={`w-3 h-3 rounded-full transition-all ${activeVideo.id === video.id
-                  ? "bg-[#004733] scale-110"
-                  : "bg-gray-400 hover:bg-gray-500"
+                ? "bg-[#004733] scale-110"
+                : "bg-gray-400 hover:bg-gray-500"
                 }`}
             ></button>
           ))}
